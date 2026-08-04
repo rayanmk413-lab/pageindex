@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكورسات البرمجية | الأستاذ كرم غريب</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0b1311;           /* خلفية زيتي غامق مائل لليلي */
+            --card-bg: rgba(18, 30, 26, 0.75); /* خلفية البطاقات زجاجية */
+            --accent-green: #10b981;     /* أخضر زمردي ناعم */
+            --bright-green: #34d399;     /* أخضر كاشف مشرق */
+            --neon-glow: #059669;        /* توهج نيون */
+            --text-light: #f0fdf4;       /* أبيض مائل للخضرة الخفيفة */
+            --text-muted: #94a3b8;      /* رمادي ناعم للنصوص الثانوية */
+            --border-green: rgba(52, 211, 153, 0.2); /* حدود مضيئة خفيفة */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(52, 211, 153, 0.06) 0%, transparent 40%);
+        }
+
+        /* الهيدر المميز */
+        header {
+            padding: 70px 20px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge-exp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(52, 211, 153, 0.1);
+            color: var(--bright-green);
+            border: 1px solid var(--border-green);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        header h1 span {
+            color: var(--bright-green);
+            text-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+        }
+
+        header p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* بنر الخصم النيون */
+        .discount-container {
+            max-width: 900px;
+            margin: 30px auto 0;
+            padding: 0 20px;
+        }
+
+        .discount-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(52, 211, 153, 0.05));
+            border: 1px solid var(--bright-green);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+            border-radius: 16px;
+            padding: 16px 25px;
+            text-align: center;
+            color: var(--bright-green);
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .discount-banner i {
+            font-size: 1.3rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* شبكة الكورسات */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 45px;
+            font-weight: 800;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
+        }
+
+        /* بطاقة الكورس */
+        .course-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-green);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--bright-green);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .icon-box {
+            width: 58px;
+            height: 58px;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid var(--border-green);
+            color: var(--bright-green);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .tag-badge {
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .course-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .price-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .price-amount {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--bright-green);
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .price-amount span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* زر التسجيل */
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: var(--bright-green);
+            color: var(--bg-dark);
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(52, 211, 153, 0.3);
+        }
+
+        .btn-action:hover {
+            background: #6ee7b7;
+            box-shadow: 0 6px 25px rgba(52, 211, 153, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* زر واتساب العائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--bright-green);
+            color: var(--bg-dark);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 8px 25px rgba(52, 211, 153, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(8deg);
+            background: #6ee7b7;
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-green);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: rgba(11, 19, 17, 0.8);
+        }
+
+        footer strong {
+            color: var(--bright-green);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="badge-exp">
+            <i class="fa-solid fa-code-commit"></i> خبرة أكثر من 8 سنوات في تدريب البرمجة
+        </div>
+        <h1>الأستاذ <span>كرم غريب</span></h1>
+        <p class="subtitle">انطلق في مسارك البرمجي عبر دورات متخصصة ومصممة لنقلك إلى مستوى سوق العمل</p>
+    </header>
+
+    <!-- إشعار الخصم -->
+    <div class="discount-container">
+        <div class="discount-banner">
+            <i class="fa-solid fa-bolt"></i>
+            <span>خصم خاص <strong>20%</strong> متاح الآن للطلاب الأوائل والمتميزين عند التسجيل!</span>
+        </div>
+    </div>
+
+    <!-- شبكة الكورسات -->
+    <main class="container">
+        <h2 class="section-title">الكورسات المتاحة</h2>
+
+        <div class="courses-grid">
+            
+            <!-- Flutter -->
+            <div class="course-card">
+                <div>
+                    <div class="card-top">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <span class="tag-badge">Cross-Platform</span>
+                    </div>
+                    <h3 class="course-title">Flutter Course</h3>
+                    <p class="course-desc">بناء تطبيقات متكاملة واحترافية لنظامي Android و iOS باستخدام إطار عمل Flutter ولغة Dart.</p>
+                </div>
+                <div>
+                    <div class="price-wrapper">
+                        <div class="price-amount">$50 <span>/ للدورة</span></div>
+                    </div>
+                    <a href="https://api.whatsapp.com/send?phone=963941899671&text=مرحباً%20أستاذ%20كرم،%20أرغب%20بالاستفسار%20عن%20كورس%20Flutter" target="_blank" class="btn-action">
+                        <i class="fa-brands fa-whatsapp"></i> احجز مقعدك الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Frontend -->
+            <div class="course-card">
+                <div>
+                    <div class="card-top">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <span class="tag-badge">Web Development</span>
+                    </div>
+                    <h3 class="course-title">Frontend Course</h3>
+                    <p class="course-desc">تطوير واجهات المستخدم الحديثة والتفاعلية بأسلوب احترافي باستخدام HTML5, CSS3, و JavaScript.</p>
+                </div>
+                <div>
+                    <div class="price-wrapper">
+                        <div class="price-amount">$70 <span>/ للدورة</span></div>
+                    </div>
+                    <a href="https://api.whatsapp.com/send?phone=963941899671&text=مرحباً%20أستاذ%20كرم،%20أرغب%20بالاستفسار%20عن%20كورس%20Frontend" target="_blank" class="btn-action">
+                        <i class="fa-brands fa-whatsapp"></i> احجز مقعدك الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="course-card">
+                <div>
+                    <div class="card-top">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <span class="tag-badge">Server & Databases</span>
+                    </div>
+                    <h3 class="course-title">Backend Course</h3>
+                    <p class="course-desc">إتقان بناء الخوادم، قواعد البيانات، ربط APIs وتأمين الأنظمة الخلفية بأسلوب عملي شامل.</p>
+                </div>
+                <div>
+                    <div class="price-wrapper">
+                        <div class="price-amount">$100 <span>/ للدورة</span></div>
+                    </div>
+                    <a href="https://api.whatsapp.com/send?phone=963941899671&text=مرحباً%20أستاذ%20كرم،%20أرغب%20بالاستفسار%20عن%20كورس%20Backend" target="_blank" class="btn-action">
+                        <i class="fa-brands fa-whatsapp"></i> احجز مقعدك الآن
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- زر واتساب العائم -->
+    <a href="https://api.whatsapp.com/send?phone=963941899671" target="_blank" class="whatsapp-float" title="تواصل عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | الأستاذ <strong>كرم غريب</strong></p>
+    </footer>
+
+</body>
+</html>
