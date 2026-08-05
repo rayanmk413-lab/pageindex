@@ -156,6 +156,13 @@
             box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2);
         }
 
+        #courses-container {
+    display: grid;
+    /* ينشئ أعمدة متسعة أوتوماتيكياً بحيث لا يقل عرض الكارت عن 300px */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px; /* المسافة بين الكروت */
+    padding: 20px;
+}
         .card-top {
             display: flex;
             align-items: center;
@@ -280,6 +287,85 @@
         footer strong {
             color: var(--bright-green);
         }
+        /* إخفاء العنصر */
+.hidden {
+    display: none !important;
+}
+
+/* خلفية النافذة المنبثقة */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* صندوق الإدخال */
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.modal-content input, .modal-content textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background-color: #25d366;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.btn-submit {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.btn-cancel {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex: 1;
+}
     </style>
 </head>
 <body>
@@ -305,86 +391,46 @@
     <main class="container">
         <h2 class="section-title">الكورسات المتاحة</h2>
 
-        <div class="courses-grid">
-            
-            <!-- Flutter -->
-            <div class="course-card">
-                <div>
-                    <div class="card-top">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-mobile-screen-button"></i>
-                        </div>
-                        <span class="tag-badge">Cross-Platform</span>
-                    </div>
-                    <h3 class="course-title">Flutter Course</h3>
-                    <p class="course-desc">بناء تطبيقات متكاملة واحترافية لنظامي Android و iOS باستخدام إطار عمل Flutter ولغة Dart.</p>
-                </div>
-                <div>
-                    <div class="price-wrapper">
-                        <div class="price-amount">$50 <span>/ للدورة</span></div>
-                    </div>
-                    <a href="https://api.whatsapp.com/send?phone=963941899671&text=مرحباً%20أستاذ%20كرم،%20أرغب%20بالاستفسار%20عن%20كورس%20Flutter" target="_blank" class="btn-action">
-                        <i class="fa-brands fa-whatsapp"></i> احجز مقعدك الآن
-                    </a>
-                </div>
-            </div>
+        
 
-            <!-- Frontend -->
-            <div class="course-card">
-                <div>
-                    <div class="card-top">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-laptop-code"></i>
-                        </div>
-                        <span class="tag-badge">Web Development</span>
-                    </div>
-                    <h3 class="course-title">Frontend Course</h3>
-                    <p class="course-desc">تطوير واجهات المستخدم الحديثة والتفاعلية بأسلوب احترافي باستخدام HTML5, CSS3, و JavaScript.</p>
-                </div>
-                <div>
-                    <div class="price-wrapper">
-                        <div class="price-amount">$70 <span>/ للدورة</span></div>
-                    </div>
-                    <a href="https://api.whatsapp.com/send?phone=963941899671&text=مرحباً%20أستاذ%20كرم،%20أرغب%20بالاستفسار%20عن%20كورس%20Frontend" target="_blank" class="btn-action">
-                        <i class="fa-brands fa-whatsapp"></i> احجز مقعدك الآن
-                    </a>
-                </div>
-            </div>
-
-            <!-- Backend -->
-            <div class="course-card">
-                <div>
-                    <div class="card-top">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-server"></i>
-                        </div>
-                        <span class="tag-badge">Server & Databases</span>
-                    </div>
-                    <h3 class="course-title">Backend Course</h3>
-                    <p class="course-desc">إتقان بناء الخوادم، قواعد البيانات، ربط APIs وتأمين الأنظمة الخلفية بأسلوب عملي شامل.</p>
-                </div>
-                <div>
-                    <div class="price-wrapper">
-                        <div class="price-amount">$100 <span>/ للدورة</span></div>
-                    </div>
-                    <a href="https://api.whatsapp.com/send?phone=963941899671&text=مرحباً%20أستاذ%20كرم،%20أرغب%20بالاستفسار%20عن%20كورس%20Backend" target="_blank" class="btn-action">
-                        <i class="fa-brands fa-whatsapp"></i> احجز مقعدك الآن
-                    </a>
-                </div>
-            </div>
-
-        </div>
+    <!-- الفوتر -->
+   
+<main>
+        <!-- حاوية الكروت التي سيتم ملؤها بالجافاسكربت -->
+        <div id="courses-container"></div>
     </main>
 
     <!-- زر واتساب العائم -->
     <a href="https://api.whatsapp.com/send?phone=963941899671" target="_blank" class="whatsapp-float" title="تواصل عبر واتساب">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+    <!-- زر فتح النموذج -->
+<div class="actions-wrapper">
+    <button id="add-course-btn" class="btn-primary">+ إضافة كورس جديد</button>
+</div>
 
-    <!-- الفوتر -->
-    <footer>
-        <p>جميع الحقوق محفوظة &copy; 2026 | الأستاذ <strong>كرم غريب</strong></p>
-    </footer>
+<!-- نموذج إدخال بيانات الكورس (مخفي افتراضياً) -->
+<div id="course-modal" class="modal hidden">
+    <div class="modal-content">
+        <h3>إضافة كورس جديد</h3>
+        <form id="add-course-form">
+            <input type="text" id="course-title" placeholder="عنوان الكورس (مثال: Python Course)" required>
+            <input type="text" id="course-category" placeholder="التصنيف (مثال: Data Science)" required>
+            <input type="text" id="course-icon" placeholder="رمز الأيقونة (مثال: fa-code)" required>
+            <textarea id="course-desc" placeholder="وصف الكورس" required></textarea>
+            <input type="text" id="course-price" placeholder="السعر (مثال: $90)" required>
+            <input type="text" id="course-param" placeholder="اسم الكورس لرسالة الواتساب" required>
+            
+            <div class="modal-buttons">
+                <button type="submit" class="btn-submit">حفظ الكورس</button>
+                <button type="button" id="close-modal-btn" class="btn-cancel">إلغاء</button>
+            </div>
+        </form>
+    </div>
+</div>
 
+<!-- حاوية الكروت -->
+<div id="courses-container"></div>
+    <script src="script.js"></script>
 </body>
 </html>
